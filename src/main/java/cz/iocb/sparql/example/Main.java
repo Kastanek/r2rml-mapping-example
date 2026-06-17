@@ -76,6 +76,15 @@ public class Main
         config2.setProperty("datasource", "jdbc");
         config2.setProperty("source", "example2.ttl");
 
+        ContextResource config3 = new ContextResource();
+        config3.setName("config-example3");
+        config3.setAuth("Container");
+        config3.setType("cz.iocb.sparql.engine.config.SparqlDatabaseConfiguration");
+        config3.setSingleton(true);
+        config3.setProperty("factory", "cz.iocb.sparql.example.R2RMLConfigurationFactory");
+        config3.setProperty("datasource", "jdbc");
+        config3.setProperty("source", "example3.ttl");
+
         StandardContext context = (StandardContext) tomcat.addContext("", base.getAbsolutePath());
         context.setParentClassLoader(Main.class.getClassLoader());
         context.setSessionTimeout(30);
@@ -83,6 +92,7 @@ public class Main
         context.getNamingResources().addResource(datasource);
         context.getNamingResources().addResource(config1);
         context.getNamingResources().addResource(config2);
+        context.getNamingResources().addResource(config3);
 
         Wrapper servlet1 = context.createWrapper();
         servlet1.setName("servlet-example1");
@@ -102,16 +112,29 @@ public class Main
         servlet2.setOverridable(true);
         servlet2.setParentClassLoader(Main.class.getClassLoader());
 
+        Wrapper servlet3 = context.createWrapper();
+        servlet3.setName("servlet-example3");
+        servlet3.addInitParameter("resource", "config-example3");
+        servlet3.addInitParameter("fetch-size", "0");
+        servlet3.setServletClass("cz.iocb.sparql.endpoint.EndpointServlet");
+        servlet3.setLoadOnStartup(1);
+        servlet3.setOverridable(true);
+        servlet3.setParentClassLoader(Main.class.getClassLoader());
+
         context.addChild(servlet1);
         context.addServletMappingDecoded("/example1", "servlet-example1");
 
         context.addChild(servlet2);
         context.addServletMappingDecoded("/example2", "servlet-example2");
 
+        context.addChild(servlet3);
+        context.addServletMappingDecoded("/example3", "servlet-example3");
+
         tomcat.start();
 
         System.out.println("http://localhost:8080/example1");
         System.out.println("http://localhost:8080/example2");
+        System.out.println("http://localhost:8080/example3");
 
         tomcat.getServer().await();
     }
