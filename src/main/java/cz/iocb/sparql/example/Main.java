@@ -84,6 +84,7 @@ public class Main
         config3.setProperty("factory", "cz.iocb.sparql.example.R2RMLConfigurationFactory");
         config3.setProperty("datasource", "jdbc");
         config3.setProperty("source", "example3.ttl");
+        config3.setProperty("base", "http://data.example.com/book/");
 
         StandardContext context = (StandardContext) tomcat.addContext("", base.getAbsolutePath());
         context.setParentClassLoader(Main.class.getClassLoader());

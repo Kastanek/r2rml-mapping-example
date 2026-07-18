@@ -31,6 +31,7 @@ public class R2RMLConfigurationFactory implements ObjectFactory
         RefAddr datasourceRef = ref.get("datasource");
         RefAddr serviceRef = ref.get("service");
         RefAddr sourceRef = ref.get("source");
+        RefAddr baseRef = ref.get("base");
 
         if(datasourceRef == null || sourceRef == null)
             return null;
@@ -39,13 +40,16 @@ public class R2RMLConfigurationFactory implements ObjectFactory
         DataSource datasource = (DataSource) env.lookup((String) datasourceRef.getContent());
         String service = serviceRef == null ? null : (String) serviceRef.getContent();
         String source = (String) sourceRef.getContent();
+        String base = baseRef == null ? null : (String) baseRef.getContent();
 
         try(InputStream stream = R2RMLConfigurationFactory.class.getClassLoader().getResourceAsStream(source))
         {
             if(stream == null)
                 throw new NamingException("mapping resource not found on the classpath: " + source);
 
-            return new R2RMLLoader().load(service, datasource, stream);
+            R2RMLLoader loader = new R2RMLLoader();
+            return base == null ? loader.load(service, datasource, stream)
+                    : loader.load(service, datasource, stream, base);
         }
         catch(R2RMLParseException | IOException | SQLException e)
         {
