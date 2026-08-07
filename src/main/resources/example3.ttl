@@ -1,0 +1,51 @@
+@prefix rr:  <http://www.w3.org/ns/r2rml#>.
+@prefix ex:  <http://example.com/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+<#Book>
+    rr:logicalTable [ rr:tableName '"example3"."BOOK"' ];
+    rr:subjectMap [
+        rr:template 'http://data.example.com/book/{"ISBN"}';
+        rr:class ex:Book;
+        rr:graph ex:books ;
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:title;
+        rr:objectMap [ rr:column '"TITLE"'; rr:language "en" ];   # langString
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:price;
+        rr:objectMap [ rr:column '"PRICE"' ];                     # natural -> xsd:decimal
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:pubYear;
+        rr:objectMap [ rr:column '"PUBYEAR"'; rr:datatype xsd:integer ];   # explicit datatype
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:inStock;
+        rr:objectMap [ rr:column '"INSTOCK"' ];                   # natural -> xsd:boolean
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:released;
+        rr:objectMap [ rr:column '"RELEASED"' ];                  # natural (date) -> xsd:date (unzoned)
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:format;
+        rr:object "hardcover";                                  # rr:object literal shortcut
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:license;
+        rr:objectMap [ rr:constant <http://creativecommons.org/licenses/by/4.0/> ];   # constant IRI
+    ].
+
+<#Review>
+    rr:logicalTable [ rr:tableName '"example3"."REVIEW"' ];
+    rr:subjectMap [ rr:column '"REVIEW_ID"'; rr:termType rr:BlankNode ];   # bnode subject (int col)
+    rr:predicateObjectMap [
+        rr:predicate ex:about;
+        rr:objectMap [ rr:column '"ISBN"'; rr:termType rr:IRI ];           # column-as-IRI
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:rating;
+        rr:objectMap [ rr:column '"RATING"' ];                             # natural -> xsd:integer
+    ].
