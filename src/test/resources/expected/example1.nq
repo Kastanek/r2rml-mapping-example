@@ -1,0 +1,7 @@
+<http://data.example.com/employee/7369> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ns#Employee> .
+<http://data.example.com/employee/7369> <http://example.com/ns#name> "SMITH" .
+<http://data.example.com/employee/7369> <http://example.com/ns#department> <http://data.example.com/department/10> .
+<http://data.example.com/department/10> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ns#Department> .
+<http://data.example.com/department/10> <http://example.com/ns#name> "APPSERVER" .
+<http://data.example.com/department/10> <http://example.com/ns#location> "NEW YORK" .
+<http://data.example.com/department/10> <http://example.com/ns#staff> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .

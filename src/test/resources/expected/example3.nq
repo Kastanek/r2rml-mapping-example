@@ -1,0 +1,22 @@
+<http://data.example.com/book/978-0-001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ns#Book> <http://example.com/ns#books> .
+<http://data.example.com/book/978-0-001> <http://example.com/ns#title> "Refactoring"@en <http://example.com/ns#books> .
+<http://data.example.com/book/978-0-001> <http://example.com/ns#price> "39.99"^^<http://www.w3.org/2001/XMLSchema#decimal> <http://example.com/ns#books> .
+<http://data.example.com/book/978-0-001> <http://example.com/ns#pubYear> "1999"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.com/ns#books> .
+<http://data.example.com/book/978-0-001> <http://example.com/ns#inStock> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> <http://example.com/ns#books> .
+<http://data.example.com/book/978-0-001> <http://example.com/ns#released> "1999-07-08"^^<http://www.w3.org/2001/XMLSchema#date> <http://example.com/ns#books> .
+<http://data.example.com/book/978-0-001> <http://example.com/ns#format> "hardcover" <http://example.com/ns#books> .
+<http://data.example.com/book/978-0-001> <http://example.com/ns#license> <http://creativecommons.org/licenses/by/4.0/> <http://example.com/ns#books> .
+<http://data.example.com/book/978-0-002> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ns#Book> <http://example.com/ns#books> .
+<http://data.example.com/book/978-0-002> <http://example.com/ns#title> "SICP"@en <http://example.com/ns#books> .
+<http://data.example.com/book/978-0-002> <http://example.com/ns#price> "49.5"^^<http://www.w3.org/2001/XMLSchema#decimal> <http://example.com/ns#books> .
+<http://data.example.com/book/978-0-002> <http://example.com/ns#pubYear> "1985"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.com/ns#books> .
+<http://data.example.com/book/978-0-002> <http://example.com/ns#inStock> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <http://example.com/ns#books> .
+<http://data.example.com/book/978-0-002> <http://example.com/ns#released> "1985-04-01"^^<http://www.w3.org/2001/XMLSchema#date> <http://example.com/ns#books> .
+<http://data.example.com/book/978-0-002> <http://example.com/ns#format> "hardcover" <http://example.com/ns#books> .
+<http://data.example.com/book/978-0-002> <http://example.com/ns#license> <http://creativecommons.org/licenses/by/4.0/> <http://example.com/ns#books> .
+_:r1 <http://example.com/ns#about> <http://data.example.com/book/978-0-001> .
+_:r1 <http://example.com/ns#rating> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:r2 <http://example.com/ns#about> <http://data.example.com/book/978-0-001> .
+_:r2 <http://example.com/ns#rating> "4"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:r3 <http://example.com/ns#about> <http://data.example.com/book/978-0-002> .
+_:r3 <http://example.com/ns#rating> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
