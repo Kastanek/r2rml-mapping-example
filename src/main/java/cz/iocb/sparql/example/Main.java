@@ -90,7 +90,6 @@ public class Main
         StandardContext context = (StandardContext) tomcat.addContext("", base.getAbsolutePath());
         context.setParentClassLoader(Main.class.getClassLoader());
         context.setSessionTimeout(30);
-        context.setParentClassLoader(Main.class.getClassLoader());
         context.getNamingResources().addResource(datasource);
         context.getNamingResources().addResource(config1);
         context.getNamingResources().addResource(config2);
