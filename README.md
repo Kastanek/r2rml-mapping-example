@@ -36,6 +36,9 @@ mvn compile exec:java                 # -Dport=8081 for another port than 8080
 
 The first run builds the database image, which clones and compiles `pgsparql`, and takes a few minutes.
 
+`mvn verify` loads each mapping against the same database and compares the dataset it generates with the expected
+one in `src/test/resources/expected` (`ExamplesIT`).
+
 ## Querying
 
 ```bash
