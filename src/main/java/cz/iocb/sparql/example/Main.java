@@ -39,7 +39,8 @@ public class Main
 
         Tomcat tomcat = new Tomcat();
         tomcat.enableNaming();
-        tomcat.setPort(8080);
+        int port = Integer.getInteger("port", 8080);
+        tomcat.setPort(port);
         tomcat.getConnector();
 
         File base = new File("target/tomcat");
@@ -133,9 +134,9 @@ public class Main
 
         tomcat.start();
 
-        System.out.println("http://localhost:8080/example1");
-        System.out.println("http://localhost:8080/example2");
-        System.out.println("http://localhost:8080/example3");
+        System.out.println("http://localhost:" + port + "/example1");
+        System.out.println("http://localhost:" + port + "/example2");
+        System.out.println("http://localhost:" + port + "/example3");
 
         tomcat.getServer().await();
     }

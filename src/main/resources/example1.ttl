@@ -22,8 +22,14 @@
         ];
     ].
 
+# R2RML section 2.4: the logical table is an R2RML view computing the staff of
+# each department.
 <#TriplesMap2>
-    rr:logicalTable [ rr:tableName '"example1"."DEPT"' ];
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT d."DEPTNO", d."DNAME", d."LOC",
+               (SELECT COUNT(*) FROM "example1"."EMP" e WHERE e."DEPTNO" = d."DEPTNO") AS "STAFF"
+        FROM "example1"."DEPT" d
+        """ ];
     rr:subjectMap [
         rr:template 'http://data.example.com/department/{"DEPTNO"}';
         rr:class ex:Department;
@@ -35,4 +41,8 @@
     rr:predicateObjectMap [
         rr:predicate ex:location;
         rr:objectMap [ rr:column '"LOC"' ];
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:staff;
+        rr:objectMap [ rr:column '"STAFF"' ];
     ].
